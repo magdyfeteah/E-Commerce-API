@@ -1,0 +1,180 @@
+
+@baseUrl =   http://localhost:5192
+@customerId = 16e27606-008d-4cf4-ae40-105843ddbbfa
+@sellerId = 44e1e70f-0303-47fc-a5ad-51dcd8975a68
+@productId = 280193fa-53e7-467f-9f65-98e859327bf1
+@orderId = 18f110f1-e8f7-418a-bbcc-c8f1bbe4bba9
+
+
+### auth
+POST {{baseUrl}}/api/auth/register-customer
+Content-Type: application/json
+
+{
+  "FullName": "Ahmed Ali",
+  "Email": "ahmed.ali@example22.com",
+  "Password": "Test@12345",
+  "Address": "123 Nile Street",
+  "City": "Cairo",
+  "Phone": "12345678901"
+}
+###
+POST {{baseUrl}}/api/auth/register-seller
+Content-Type: application/json
+
+{
+  "fullName": "Ahmed Mohamed",
+  "email": "ahmedseller@example.com",
+  "password": "Ahmed@123",
+  "storeName": "Tech Store",
+  "storeDescription": "الكترونيات وموبايلات ولابتوبات",
+  "storeAddress": "Cairo, Nasr City"
+}
+###
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "EmailAddress": "admin@ecommerce.com",
+  "Password": "Admin123@"
+}
+### auth
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "EmailAddress": "ahmed.ali@example313.com",
+  "Password": "Test@12345"
+}
+### Admins
+POST {{baseUrl}}/internal/admin/create
+x-internal-key: SUPER_SECRET_KEY
+Content-Type: application/json
+
+{
+  "fullName": "Ahmed Ali",
+  "email": "admin@ecommerce.com",
+  "password": "Admin123@"
+}
+
+###
+GET {{baseUrl}}/api/admin/pendingProducts
+###
+GET {{baseUrl}}/api/admin/pendingProducts/{{productId}}/approve
+
+### Customers
+GET {{baseUrl}}/api/customers
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjNmNjJlMjI3LTYyZjUtNDAwNC1iMjU5LTFjMWZkYjA2NDlkMyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFkbWluQGVjb21tZXJjZS5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWhtZWQgQWxpIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3ODAxNjY2NjYsImlzcyI6IkVjb21tZXJjZUFwaSIsImF1ZCI6IkVjb21tZXJjZUFwaVVzZXJzIn0.W_CtOsOvwCmtKjrTYlnLnXfzP_Qi2lCMMPU0lnk44g8
+###
+GET {{baseUrl}}/api/customers
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+###
+GET {{baseUrl}}/api/customers/me
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+###
+GET {{baseUrl}}/api/customers/me/cart/items
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+
+###
+POST  {{baseUrl}}/api/customers/me/cart/items
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+Content-Type: application/json
+
+{
+  "ProductId" : "280193fa-53e7-467f-9f65-98e859327bf1",
+  "quantity" : 1
+}
+###
+POST {{baseUrl}}/api/customers
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjNmNjJlMjI3LTYyZjUtNDAwNC1iMjU5LTFjMWZkYjA2NDlkMyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFkbWluQGVjb21tZXJjZS5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWhtZWQgQWxpIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3ODAxNjY2NjYsImlzcyI6IkVjb21tZXJjZUFwaSIsImF1ZCI6IkVjb21tZXJjZUFwaVVzZXJzIn0.W_CtOsOvwCmtKjrTYlnLnXfzP_Qi2lCMMPU0lnk44g8
+Content-Type: application/json
+
+{
+  "FullName": "Ahmed Ali",
+  "Email": "ahmed.ali@example313.com",
+  "Password": "Test@12345",
+  "Address": "123 Nile Street",
+  "City": "Cairo",
+  "Phone": "12345678901"
+}
+###
+PATCH  {{baseUrl}}/api/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "FullName": "Ahmed Al"
+
+}
+###
+PATCH  {{baseUrl}}/api/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "FullName": "Ahmed Ali2"
+
+}
+
+###
+DELETE {{baseUrl}}/api/customers/{{customerId}}
+### 
+post  {{baseUrl}}/api/customers/me/orders/checkout
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+
+### 
+GET  {{baseUrl}}/api/customers/me/orders
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+
+### 
+GET  {{baseUrl}}/api/customers/{{customerId}}/orders/{{orderId}}
+### 
+POST {{baseUrl}}/api/customers/me/orders/{{orderId}}/pay
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjE2ZTI3NjA2LTAwOGQtNGNmNC1hZTQwLTEwNTg0M2RkYmJmYSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFobWVkLmFsaUBleGFtcGxlMzEzLmNvbSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJBaG1lZCBBbGkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJDdXN0b21lciIsImV4cCI6MTc4MDE2NjczMiwiaXNzIjoiRWNvbW1lcmNlQXBpIiwiYXVkIjoiRWNvbW1lcmNlQXBpVXNlcnMifQ.w1l9vW3EAnmQ8LufSFp-qkr-1Wc_y6t0M0voTmrPk8o
+Content-Type: application/json
+
+### تجربة الـ Webhook كأننا سيرفر Paymob
+POST {{baseUrl}}/api/payments/webhook
+Content-Type: application/json
+
+{
+  "obj": {
+    "success": true,
+    "order": {
+      "seller_order_id": "c978ee72-d947-47c1-bb30-3f14ecae0b59"
+    }
+  }
+}
+### sellers
+
+GET  {{baseUrl}}/api/sellers
+
+###
+POST {{baseUrl}}/api/sellers
+Content-Type: application/json
+
+{
+  "fullName": "Ahmed Mohamed",
+  "email": "ahmedseller@example.com",
+  "password": "Ahmed@123",
+  "storeName": "Tech Store",
+  "storeDescription": "الكترونيات وموبايلات ولابتوبات",
+  "storeAddress": "Cairo, Nasr City"
+}
+###
+GET   {{baseUrl}}/api/sellers/{{sellerId}}/products
+###
+POST  {{baseUrl}}/api/sellers/{{sellerId}}/products
+Content-Type: application/json
+
+{
+  "name": "iPhone 15 Pro Max",
+  "description": "Apple iPhone 15 Pro Max 256GB",
+  "unitPrice": 65000,
+  "discountPercentage": 10,
+  "stock": 5,
+  "categoryName": "Electronics"
+}
+
+###
+GET {{baseUrl}}/api/products
+###
+GET {{baseUrl}}/api/products?category=Electronics
